@@ -1,4 +1,6 @@
-// Dikey Shorts için üst başlık + alt marka bandı katmanını (1080×1920, saydam PNG) çizer.
+// Dikey 3B Shorts için katmanlar (1080×1920, saydam PNG):
+//   ov_<ad>.png  — üst karartma + etiket + başlık (ilk saniyelerde görünür, sonra söner)
+//   ov_base.png  — alt karartma + iletişim kapsülü (baştan sona)
 // Kullanım: node overlay.js  → shorts/ov_<ad>.png
 const { chromium } = require('playwright');
 const path = require('path');
@@ -7,7 +9,7 @@ const SHORTS = require('./shorts.json');
 const fs = require('fs');
 const font = w => 'data:font/ttf;base64,' + fs.readFileSync(path.join(__dirname, 'font', 'jost' + w + '.ttf')).toString('base64');
 
-const page = (s) => `<!doctype html><html><head><meta charset="utf-8"><style>
+const page = (s, part) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:J;font-weight:200;src:url(${font(200)})}
 @font-face{font-family:J;font-weight:300;src:url(${font(300)})}
 @font-face{font-family:J;font-weight:600;src:url(${font(600)})}
@@ -38,22 +40,31 @@ function pill(g, cx, y, text){
 document.fonts.load('600 10px J').then(()=>Promise.all([document.fonts.load('200 10px J'),document.fonts.load('300 10px J')])).then(()=>{
   const g = document.getElementById('c').getContext('2d');
   const S = ${JSON.stringify(s)};
+  // tam ekran 3B: üstte ve altta okunurluk için yumuşak karartma
+  const PART = ${JSON.stringify(part)};
+  let gr;
+  if (PART === 'title'){
+  gr = g.createLinearGradient(0, 0, 0, 720);
+  gr.addColorStop(0, 'rgba(10,5,2,.62)'); gr.addColorStop(0.6, 'rgba(10,5,2,.32)'); gr.addColorStop(1, 'rgba(10,5,2,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 720);
   // üst: etiket + başlık
   pill(g, 540, 300, S.tag);
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 18; g.shadowOffsetY = 4;
-  g.font = '600 76px J';
-  S.title.forEach((l, i) => g.fillText(l, 540, 470 + i * 92));
-  // alt: logo + slogan + iletişim
-  const lw = 496 * 0.95; drawLogoOn(g, 540 - lw/2, 1330, 0.95, '#fff');
-  g.font = '300 40px J'; g.fillText('Kentsel dönüşüm odaklı,', 540, 1560);
-  g.fillText('farklı bir müteahhitlik firması.', 540, 1612);
+  g.font = '600 72px J';
+  S.title.forEach((l, i) => g.fillText(l, 540, 460 + i * 86));
+  window.DONE = true; return;
+  }
+  gr = g.createLinearGradient(0, 1560, 0, 1920);
+  gr.addColorStop(0, 'rgba(10,5,2,0)'); gr.addColorStop(1, 'rgba(10,5,2,.55)');
+  g.fillStyle = gr; g.fillRect(0, 1560, 1080, 360);
+  // alt: iletişim kapsülü (alt yazıların altında, Shorts düğmelerinin üstünde)
   g.shadowBlur = 0; g.shadowOffsetY = 0;
   g.font = '600 36px J'; g.textBaseline = 'middle';
-  const t = '0551 497 30 80  ·  KDZ. Ereğli';
+  const t = 'ADG Yapı  ·  0551 497 30 80';
   const w = g.measureText(t).width + 60;
-  g.fillStyle = 'rgba(107,34,0,.85)'; g.beginPath(); g.roundRect(540 - w/2, 1652, w, 62, 31); g.fill();
-  g.fillStyle = '#fff'; g.fillText(t, 540, 1685);
+  g.fillStyle = 'rgba(107,34,0,.88)'; g.beginPath(); g.roundRect(540 - w/2, 1618, w, 62, 31); g.fill();
+  g.fillStyle = '#fff'; g.fillText(t, 540, 1651);
   window.DONE = true;
 });
 </script></body></html>`;
@@ -61,11 +72,13 @@ document.fonts.load('600 10px J').then(()=>Promise.all([document.fonts.load('200
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  for (const s of SHORTS) {
-    await p.setContent(page(s));
+  const shoot = async (s, part, file) => {
+    await p.setContent(page(s, part));
     await p.waitForFunction('window.DONE === true');
-    await p.locator('#c').screenshot({ path: path.join(__dirname, 'ov_' + s.name + '.png'), omitBackground: true });
-    console.log('ov_' + s.name + '.png');
-  }
+    await p.locator('#c').screenshot({ path: path.join(__dirname, file), omitBackground: true });
+    console.log(file);
+  };
+  for (const s of SHORTS) await shoot(s, 'title', 'ov_' + s.name + '.png');
+  await shoot(SHORTS[0], 'base', 'ov_base.png');
   await b.close();
 })();

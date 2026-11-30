@@ -1,7 +1,12 @@
 # ADG Yapı — YouTube Shorts
 
 Dosyalar 1080×1920, 30 fps, H.264 + AAC. Hepsi 60 saniyenin altında, doğrudan Shorts olarak yüklenir.
-Yeniden üretmek için: `node overlay.js && python3 make.py` (metinler `shorts.json` içinde).
+Görüntü, 3B filmin **dikey kamerayla yeniden çekilmiş** hali: sahne bütün ekranı doldurur,
+alt yazılar, rozetler ve kapanış kartı dikey ekrana göre büyütüldü.
+`ADG_3D_dikey_tam.mp4` başlıksız tam dikey sürümdür (Reels/TikTok için de kullanılabilir).
+
+Yeniden üretmek için: `film/` içinde `python3 build.py && node capturev.js`, sonra burada
+`node overlay.js && python3 make.py` (başlıklar `shorts.json` içinde).
 
 ---
 

@@ -29,6 +29,7 @@ araştırmayı baştan yapma: aşağıdaki kararlar verilmiş, araçlar denenmi�
 | `ADG_Yapi_Reklam_Filmi_Muzikli5.mp4` | Müşterinin kendi tanıtım filmi — dikey (1080×1920), 34 sn. Sayfa açılışında çıkan pencerede oynar: sessiz başlar (tarayıcılar sesli otomatik oynatmayı engeller), sağ üstte çarpı, altta "Sesi aç" düğmesi var. Kapatılınca `sessionStorage` ile hatırlanır, aynı oturumda tekrar çıkmaz. Film bölümündeki "Tanıtım Filmini İzle" düğmesi pencereyi sesli açar. |
 | `ADG_Yapi_Tanitim_Katalogu.pdf` | Kurumsal katalog. |
 | `film/` | Filmin tüm üretim hattı: kaynak, betikler, seslendirmeler. |
+| `shorts/` | YouTube Shorts: filmin **dikey 3B** çekimi (`film/capturev.js`, 1080×1920, kamera fov 68, 2B katman ×1,2 ölçekli ve ortalı) + üç kesit, başlık katmanı, `YOUTUBE.md` metinleri. |
 
 Tarayıcı sürümü (artifact): https://claude.ai/artifact/PrtjZHjwxp1Go16kFR3hRh
 Yayındaki site: https://adgeregli-jpg.github.io/adg-yapi-katalog/ (GitHub Pages,

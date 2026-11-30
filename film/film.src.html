@@ -117,6 +117,9 @@
   /* ===================== zaman çizelgesi ===================== */
   const DUR = 55.5;
   const UIW = 1280, UIH = 720;
+  // dikey (Shorts) çekim: 1280×720 düzen ölçeklenip dikey tuvalin ortasına konur
+  let VERT = null;   // {s, ox, oy, W, H}
+  const FR = ()=> VERT ? [-VERT.ox/VERT.s, -VERT.oy/VERT.s, VERT.W/VERT.s, VERT.H/VERT.s] : [0, 0, UIW, UIH];
   const VOICES = __VOICES__;          // {id:{text,dur,at,b64}}
   const FLASH = [2.6, 5.6, 11.3];
 
@@ -904,8 +907,21 @@
 
   function subtitle(text, a, warm){
     ux.save(); ux.globalAlpha = a;
-    ux.font = '400 34px Jost, "Trebuchet MS", sans-serif';
+    ux.font = (VERT ? '500 42px' : '400 34px') + ' Jost, "Trebuchet MS", sans-serif';
     ux.textAlign='center'; ux.textBaseline='alphabetic';
+    if (VERT){
+      const words = text.split(' '), lines = [''];
+      for (const w of words){
+        const tryL = (lines[lines.length-1] + ' ' + w).trim();
+        if (ux.measureText(tryL).width > 820 && lines[lines.length-1]) lines.push(w); else lines[lines.length-1] = tryL;
+      }
+      const y0 = UIH + 30;
+      ux.shadowColor='rgba(0,0,0,.85)'; ux.shadowBlur=16; ux.lineWidth = 9; ux.strokeStyle='rgba(20,10,4,.9)'; ux.lineJoin='round';
+      lines.forEach(function(l, i){ ux.strokeText(l, UIW/2, y0 + i*52); });
+      ux.shadowBlur = 0; ux.fillStyle = warm ? '#ffe3cd' : '#ffffff';
+      lines.forEach(function(l, i){ ux.fillText(l, UIW/2, y0 + i*52); });
+      ux.restore(); return;
+    }
     const y = UIH - 56;
     const g = ux.createLinearGradient(0, y-70, 0, UIH);
     g.addColorStop(0,'rgba(6,4,3,0)'); g.addColorStop(1,'rgba(6,4,3,.6)');
@@ -955,7 +971,8 @@
   const BURSTS = [27.7, 30.3];        // kuleler tamamlanır / park açılır
 
   function drawUI(t){
-    ux.clearRect(0,0,UIW,UIH);
+    ux.setTransform(1,0,0,1,0,0); ux.clearRect(0,0,uiCanvas.width,uiCanvas.height);
+    if (VERT) ux.setTransform(VERT.s,0,0,VERT.s,VERT.ox,VERT.oy);
     // alt yazılar
     for (const c of CAPS){
       const a = sstep(c.a, c.a+0.5, t) * (1 - sstep(c.b-0.45, c.b, t));
@@ -973,7 +990,7 @@
     if (la > 0.01){
       const pop = back(sstep(TL.logo[0], TL.logo[0]+0.75, t));
       const s = 0.76 * pop;
-      ux.save(); ux.globalAlpha = la*0.42; ux.fillStyle='#0c0907'; ux.fillRect(0,0,UIW,UIH); ux.restore();
+      ux.save(); ux.globalAlpha = la*0.42; ux.fillStyle='#0c0907'; ux.fillRect(...FR()); ux.restore();
       drawLogo(UIW/2 - LOGO_W*s/2, 232 + (1-pop)*40, s, '#ffffff', la);
       ux.save(); ux.globalAlpha = la; ux.fillStyle='#ff6a13';
       const rw = 300*clamp(pop,0,1);
@@ -992,7 +1009,7 @@
     // taahhüt rozetleri: inşaat sırasında sırayla açılır
     BADGES.forEach(function(b, i){
       const a = sstep(b.t, b.t+0.35, t) * (1 - sstep(BADGE_OUT, BADGE_OUT+0.5, t));
-      if (a > 0.01) badge(72, 146 + i*70, b.s, a, back(sstep(b.t, b.t+0.5, t)));
+      if (a > 0.01){ if (VERT) badge(-VERT.ox/VERT.s + 30, -VERT.oy/VERT.s + 200 + i*70, b.s, a, back(sstep(b.t, b.t+0.5, t))); else badge(72, 146 + i*70, b.s, a, back(sstep(b.t, b.t+0.5, t))); }
     });
     // yıkım darbesi: ışınsal çizgiler
     const imp = t - (TL.demo[0] + 0.5);
@@ -1022,18 +1039,18 @@
     });
     // köşe filigranı
     const wa = sstep(TL.logo[1]+0.2, TL.logo[1]+1.0, t) * (1 - sstep(TL.endcard-0.6, TL.endcard-0.1, t));
-    if (wa > 0.01) drawLogo(UIW-214, 36, 0.245, 'rgba(255,255,255,.92)', wa*0.9);
+    if (wa > 0.01) drawLogo(VERT ? (VERT.W-VERT.ox)/VERT.s - 160 : UIW-214, VERT ? -VERT.oy/VERT.s + 150 : 36, 0.245, 'rgba(255,255,255,.92)', wa*0.9);
     // şimşek
     let fl = 0;
     for (const f of FLASH){ const d=t-f; if (d>=0 && d<0.5) fl = Math.max(fl, Math.exp(-d*9)*(d<0.06?1:0.7)); }
-    if (fl > 0.002){ ux.fillStyle='rgba(226,236,255,'+(fl*0.55)+')'; ux.fillRect(0,0,UIW,UIH); }
+    if (fl > 0.002){ ux.fillStyle='rgba(226,236,255,'+(fl*0.55)+')'; ux.fillRect(...FR()); }
     // kapanış kartı
     const ea = sstep(TL.endcard, TL.endcard+0.8, t);
     if (ea > 0.01){
       ux.save(); ux.globalAlpha = ea;
-      const g = ux.createLinearGradient(0,0,UIW,UIH);
+      const fr = FR(), g = ux.createLinearGradient(0,fr[1],UIW,fr[1]+fr[3]);
       g.addColorStop(0,'#3d1403'); g.addColorStop(0.5,'#8d2d01'); g.addColorStop(1,'#d2560b');
-      ux.fillStyle=g; ux.fillRect(0,0,UIW,UIH); ux.restore();
+      ux.fillStyle=g; ux.fillRect(...FR()); ux.restore();
       const l2 = sstep(TL.endcard+0.4, TL.endcard+1.1, t);
       drawLogo(UIW/2 - LOGO_W*0.70/2, 150, 0.70, '#ffffff', l2);
       const t2 = sstep(TL.endcard+1.0, TL.endcard+1.6, t);
@@ -1070,7 +1087,7 @@
     }
     // açılış karartması
     const fin = 1 - sstep(0, 1.0, t);
-    if (fin > 0.002){ ux.fillStyle='rgba(0,0,0,'+fin+')'; ux.fillRect(0,0,UIW,UIH); }
+    if (fin > 0.002){ ux.fillStyle='rgba(0,0,0,'+fin+')'; ux.fillRect(...FR()); }
   }
 
   /* ===================== sahne güncellemesi ===================== */
@@ -1767,12 +1784,18 @@
   window.FILM = {
     DUR: DUR,
     renderAt: renderAt,
-    renderMode: function(w,h){
+    renderMode: function(w,h,vfov){
       document.querySelectorAll('.wrap > *').forEach(function(el){ if (el !== stage) el.style.display='none'; });
       document.querySelector('.wrap').style.cssText = 'max-width:none;padding:0;margin:0;gap:0;display:block';
       document.body.style.margin='0'; document.documentElement.style.padding='0';
       stage.style.cssText = 'position:relative;width:'+w+'px;height:'+h+'px;border-radius:0;aspect-ratio:auto;overflow:hidden;background:#000';
       veil.hidden = true; loading.hidden = true;
+      if (h > w){
+        uiCanvas.width = w; uiCanvas.height = h;
+        const sc = 1.2;   // yanlardan ~190 birim kırpılır; kapanış kartı ve rozet sırası sığar
+        VERT = { s: sc, ox: (w - UIW*sc)/2, oy: (h - UIH*sc)/2, W: w, H: h };
+        camera.fov = vfov || 68;
+      } else { VERT = null; uiCanvas.width = UIW; uiCanvas.height = UIH; camera.fov = 40; }
       sizeTo(w,h);
       return true;
     },
