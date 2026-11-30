@@ -60,7 +60,7 @@ document.fonts.load('600 10px J').then(()=>Promise.all([document.fonts.load('200
   g.fillStyle = gr; g.fillRect(0, 1560, 1080, 360);
   // alt: iletişim kapsülü (alt yazıların altında, Shorts düğmelerinin üstünde)
   g.shadowBlur = 0; g.shadowOffsetY = 0;
-  g.font = '600 36px J'; g.textBaseline = 'middle';
+  g.font = '600 36px J'; g.textBaseline = 'middle'; g.textAlign = 'center';
   const t = 'ADG Yapı  ·  0551 497 30 80';
   const w = g.measureText(t).width + 60;
   g.fillStyle = 'rgba(107,34,0,.88)'; g.beginPath(); g.roundRect(540 - w/2, 1618, w, 62, 31); g.fill();
