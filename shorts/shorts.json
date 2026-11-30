@@ -1,0 +1,8 @@
+[
+  { "name": "1_uzman_kim", "from": 0.0, "to": 21.6,
+    "tag": "KENTSEL DÖNÜŞÜM", "title": ["Evlerimiz çok eski…", "Bu işin uzmanı kim?"] },
+  { "name": "2_yeni_mahalle", "from": 21.4, "to": 55.5,
+    "tag": "ÖNCE · SONRA", "title": ["Eski mahalle gitti,", "yenisi geldi!"] },
+  { "name": "3_tam_film", "from": 0.0, "to": 55.5,
+    "tag": "ADG YAPI FİLMİ", "title": ["Bir mahallenin", "dönüşüm hikâyesi"] }
+]
