@@ -1,40 +1,36 @@
-# Köylü ile Donmuş Yılan — ücretsiz klip üretim rehberi
+# Köylü ile Donmuş Yılan — ayrıntılı çekim listesi (Dreamina / PixVerse)
 
-Klipleri ücretsiz sitelerde **siz** üretiyorsunuz; ben anlatıcının sesiyle birleştirip altyazıyı ekliyorum.
+Kural: Anlatıcı ne diyorsa ekranda o, o anda olur. Hiçbir an sabit resim kalmaz.
+Karakterler her çekimde aynı: **KÖYLÜ** (gri gür bıyık, koyu kasket, yün yelek, beyaz gömlek,
+kahverengi şalvar, yeşil lastik çizme) ve **YILAN** (ince, yeşil, sarı gözlü).
 
-## Hangi site?
-- **PixVerse** (pixverse.ai) — her gün 30 ücretsiz kredi. Ana tercih.
-- **Dreamina** (dreamina.capcut.com) — her gün ücretsiz kredi, CapCut hesabıyla girilir. PixVerse kredisi bitince bunu kullanın.
-- **Kling** (klingai.com) — yeni hesaba deneme kredisi verir.
+## Genel ayarlar
+- 9:16 dikey, 5 saniye, ses kapalı.
+- **Başlangıç resmi**: tabloda yazan resim. "Önceki çekimin son karesi" yazıyorsa önceki klibi bana
+  gönderin, son karesini çıkarıp size veririm.
+- Başlangıç resmi olmayan çekimlerde `kare1_donmus_yilan.jpg` resmini **karakter referansı**
+  (Reference / Character) olarak verin ki köylü aynı görünsün.
+- Tarifleri olduğu gibi yapıştırın; hepsi aynı cümleyle başlıyor ki üslup değişmesin.
 
-Üçünü aynı anda kullanırsanız film daha çabuk biter.
+## Çekimler
 
-## Her klip için ayarlar
-- Mod: **Image to Video** (resimden video)
-- Oran: **9:16** (dikey)
-- Süre: **5 saniye**
-- Ses: kapalı (ses benden gelecek)
-- Aşağıdaki **İngilizce tarifi** olduğu gibi kopyalayıp yapıştırın.
-
-## Başlangıç resmi nereden?
-- 1, 3a ve 5 numaralı klipler: depodaki resimler (`kare1_donmus_yilan.jpg`, `kare2_isirma.jpg`), sohbette de gönderildi.
-- Diğerleri: **bir önceki klibin son karesi**. Önceki klibi bana gönderin, son karesini çıkarıp size resim olarak veririm. İsterseniz videoyu sonuna kadar oynatıp ekran görüntüsü de alabilirsiniz.
-
-## Klipler
-
-| # | Anlatıcı (sn) | Başlangıç resmi | Tarif (kopyala-yapıştır) |
+| # | Anlatıcı (sn) | Başlangıç resmi | Tarif |
 |---|---|---|---|
-| 1 | 0–6 "Donmuş bir yılan görmüş…" | kare1_donmus_yilan.jpg | `3D Pixar style cartoon. Snow falls softly. The old villager slowly leans closer to the frozen stiff snake, blinks, and tilts his head in pity. Gentle slow camera push-in.` |
-| 2 | 6–11 "Yılan da olsa zavallı…" | 1. klibin son karesi | `3D Pixar style cartoon. The old villager shakes his head sadly, sighs, and gently touches the frozen snake with one finger. His breath makes a small cloud in the cold air. Snow falling.` |
-| 3a | 11–14 **"Koynuma sokayım…"** | kare1_donmus_yilan.jpg | `3D Pixar style cartoon. The kind old villager gently picks up the stiff frozen green snake with both hands, opens the collar of his white shirt and carefully tucks the snake inside his shirt against his chest. Smooth gentle motion, snow falling.` |
-| 3b | 14–17,5 "Isınsın, kendine gelsin." | 3a'nın son karesi | `3D Pixar style cartoon. The villager buttons up his shirt, closes his wool vest, hugs his chest warmly with both arms and smiles kindly, then starts walking along the snowy village path.` |
-| 4 | 17,5–26,8 "Yılana can geliyor… tıs tıs" | 3b'nin son karesi | `3D Pixar style cartoon. Something wiggles under the villager's shirt; he stops and looks down puzzled. The green snake's head slowly pops out of his shirt collar, yellow eyes glowing, forked tongue flicking, hissing.` |
-| 5 | 26,8–31,2 "Göğsünden ısırıyor adamı." | kare2_isirma.jpg | `3D Pixar style cartoon, comedic, no blood. The snake snaps forward and bites the villager's chest; the villager's eyes bulge, his cap flies off, he freezes in shock with arms flailing.` |
-| 6 | 31,2–41,7 "Ulan namussuz yılan…" | 5'in son karesi | `3D Pixar style cartoon. The villager slowly collapses backwards into the soft snow and lies there, weakly raising one finger and scolding the snake, sad and disappointed face. Snow falling.` |
-| 7 | 42,3–49,8 "Köylü kardeş… bilmiyor muydun yılan olduğumu?" | 6'nın son karesi | `3D Pixar style cartoon. The green snake rises up on the snow next to the lying villager, looks at him with a smug face and shrugs as if saying "what did you expect?", tongue flicking.` |
-| 8 | 49,8–54,5 (kapanış) | 7'nin son karesi | `3D Pixar style cartoon. The snake turns and slithers away across the snow into the distance, leaving a wavy track; the villager lifts his head and watches it go. Slow camera pull-back, snow falling.` |
+| 1 | 0,0–2,0 "Donmuş bir yılan görmüş…" | yok (kare1 referans) | `3D Pixar style cartoon, snowy Turkish mountain village at dawn, falling snow. Wide shot from behind: the old villager trudges along the snowy village path, boots sinking in the snow, breath steaming. Far ahead on the path there is a small thin dark line in the snow. He slows down, squints, shades his eyes with one hand and stares at it from a distance.` |
+| 2 | 2,0–3,9 "…hayvan kıpırdamıyor böyle." | 1'in son karesi | `3D Pixar style cartoon. Slow push-in along the snowy path, as seen from the villager's eyes, towards a thin green snake lying perfectly straight and motionless in the snow, covered with frost and tiny icicles. Nothing moves except the falling snow.` |
+| 3 | 3,9–6,6 "Hayvan donmuş, kaskatı kesilmiş." | kare1_donmus_yilan.jpg | `3D Pixar style cartoon. The crouching villager carefully pokes the frozen snake with one finger, then lifts its tail: the whole snake rises stiff and straight like a wooden stick, frost crumbling off. He raises his eyebrows in surprise and gently lays it back down.` |
+| 4 | 6,6–11,0 "Yahu yılan da olsa zavallı… ölüp gidecek burada." | 3'ün son karesi | `3D Pixar style cartoon. Close-up of the villager's kind face: he looks down at the snake with pity, sighs deeply so a cloud of breath comes out, shakes his head slowly and rubs his cold hands together, deciding to help.` |
+| 5 | 11,0–14,0 "Koynuma sokayım, gömleğimin içine koyayım." | **hazır** (dreamina_1.mp4) | — |
+| 6 | 14,0–17,7 "Isınsın, kendine gelsin." | 5'in son karesi (3a_son_kare.jpg) | `3D Pixar style cartoon. The villager buttons up his white shirt over the snake, closes his wool vest, pats his chest gently, hugs himself to keep it warm, smiles kindly and starts walking on along the snowy path.` |
+| 7 | 17,7–23,0 "Tam göğsünün içine girdiği anda…" | 6'nın son karesi | `3D Pixar style cartoon. Medium shot of the villager walking in the snow, humming happily. A faint warm glow under his shirt; the shirt fabric slowly starts to wiggle and bulge as something moves inside. He does not notice yet.` |
+| 8 | 23,0–26,7 "…yılana can geliyor. Tıs tıs, tıs tıs." | 7'nin son karesi | `3D Pixar style cartoon. The villager stops and looks down, puzzled. The green snake's head slowly rises out of his shirt collar under his chin, yellow eyes snapping open and glowing, forked tongue flicking, hissing.` |
+| 9 | 26,7–31,2 "Adamın kokusunu alıyor, göğsünden ısırıyor adamı." | kare2_isirma.jpg | `3D Pixar style cartoon, comedic, no blood. The snake sniffs the air with its tongue, narrows its eyes, then snaps down and bites the villager's chest. The villager jumps, cap flying off, eyes bulging, arms flailing.` |
+| 10 | 31,2–36,0 "Köylü tam ölecek… 'Ulan namussuz yılan!'" | 9'un son karesi | `3D Pixar style cartoon. The villager staggers, wobbles and slowly falls backwards into the soft deep snow, lying on his back. The snake slides out of his shirt onto the snow. He lifts his head weakly and shakes his fist at the snake angrily.` |
+| 11 | 36,0–43,6 "Seni donarken koynuma soktum… ısın diye, yaşa diye. Beni niye soktun?" | 10'un son karesi | `3D Pixar style cartoon. Close-up of the villager lying in the snow, hurt and betrayed, pointing a trembling finger at the snake, complaining with sad wet eyes, then letting his head fall back into the snow.` |
+| 12 | 43,6–49,8 "Köylü kardeş… sen beni güvercin mi bildin? Bilmiyor muydun yılan olduğumu?" | 11'in son karesi | `3D Pixar style cartoon. Low angle on the snake: it coils up proudly on the snow next to the villager, raises its head, looks down at him with a smug grin, tilts its head and shrugs as if saying "what did you expect, I'm a snake".` |
+| 13 | 49,8–54,5 (kapanış) | 12'nin son karesi | `3D Pixar style cartoon. The snake turns and slithers away across the snow, leaving a wavy track, and disappears between the trees. Slow crane shot rising up over the villager lying in the snow as the snow keeps falling. Fade to white.` |
 
 ## Bitince
-Klipleri bu sohbete numarasıyla yükleyin (`1.mp4`, `3a.mp4` …). Hepsi geldiğinde anlatıcının sesine göre keser, sıralar, altyazıyı ekleyip tek Shorts videosu olarak gönderirim. Birkaçı gelir gelmez de ara sürüm çıkarabilirim.
-
-Not: Ücretsiz sürümlerde videonun köşesinde site filigranı olabilir; montajda bunu kırpabilirim.
+Her klibi numarasıyla bu sohbete yükleyin (`1.mp4`, `2.mp4`, …). Her gelen klibi anlatıcıya göre kesip
+yerine koyuyor, ara sürüm gönderiyorum; son karesini de bir sonraki çekim için çıkarıyorum.
+Beğenmediğiniz çekimi aynı tarifle bir kez daha ürettirmek genelde düzeltir.
